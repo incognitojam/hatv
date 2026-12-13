@@ -12,6 +12,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class LaunchActivity extends Activity {
+    private static final Pattern EPISODE = Pattern.compile("hatv://iplayer/episode/([a-z0-9]{8})");
     private static final Pattern LAUNCH = Pattern.compile(
             "(?:market://launch\\?id=|hatv://launch/)([a-zA-Z][a-zA-Z0-9_]*(?:\\.[a-zA-Z][a-zA-Z0-9_]*)+)");
 
@@ -36,15 +37,20 @@ public final class LaunchActivity extends Activity {
     }
 
     private Intent resolve(String link) {
+        Matcher episode = EPISODE.matcher(link);
+        if (episode.matches()) {
+            return playback(episode.group(1));
+        }
+
         switch (link) {
             case "hatv://iplayer/live/bbc_one":
-                return live("bbc_one_london");
+                return playback("bbc_one_london/live");
             case "hatv://iplayer/live/bbc_two":
-                return live("bbc_two_england");
+                return playback("bbc_two_england/live");
             case "hatv://iplayer/live/bbc_news":
-                return live("bbc_news24");
+                return playback("bbc_news24/live");
             case "hatv://iplayer/live/bbc_parliament":
-                return live("bbc_parliament");
+                return playback("bbc_parliament/live");
         }
 
         Matcher match = LAUNCH.matcher(link);
@@ -56,9 +62,8 @@ public final class LaunchActivity extends Activity {
         return tv != null ? tv : launcher(name, Intent.CATEGORY_LAUNCHER);
     }
 
-    private static Intent live(String channel) {
-        Uri uri = Uri.parse("https://www.live.bbctvapps.co.uk/tap/iplayer?deeplink=tv/playback/"
-                + channel + "/live");
+    private static Intent playback(String path) {
+        Uri uri = Uri.parse("https://www.live.bbctvapps.co.uk/tap/iplayer?deeplink=tv/playback/" + path);
         return new Intent(Intent.ACTION_VIEW, uri).setPackage("bbc.iplayer.android");
     }
 

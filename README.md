@@ -25,7 +25,14 @@ Allow more time when waking the device from standby.
 | `hatv://iplayer/live/bbc_news` | BBC News |
 | `hatv://iplayer/live/bbc_parliament` | BBC Parliament |
 
-hatv sends a fixed playback link directly to `bbc.iplayer.android`.
+For a specific episode, use `hatv://iplayer/episode/<id>`. Copy the eight
+lowercase letters or digits immediately after `/iplayer/episode/` in the BBC
+episode URL. For example, `hatv://iplayer/episode/m0035b6r` opens University
+Challenge (SOAS v Emmanuel College, Cambridge). iPlayer may show a trailer
+before playback. The link stays on that episode. Series pages and automatic
+selection of the latest episode are unsupported.
+
+hatv sends playback links directly to `bbc.iplayer.android`.
 Playback depends on iPlayer setup and availability. Other channels and
 arbitrary URLs are unsupported.
 
